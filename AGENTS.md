@@ -154,7 +154,7 @@
 - 시장: 그 장르의 지금 규모와 추세(동시 접속, 방문 수, 순위 변동), 주 이용층과 기기, 수익화 방식. 장르 태그는 개발자가 고른 것이라 그대로 믿지 않는다. 상위 게임의 설명문을 읽고 실제 방식으로 다시 나눈 뒤 크기를 잰다.
 - 선행 게임 8~12개: 상위권, 최근에 뜬 것, 식었거나 망한 것을 섞는다. 게임마다 핵심 루프, 첫 5분, 잘한 점과 못한 점, 수익화, 퀄리티(외형, UI, 연출, 최적화, 모바일 대응)를 본다. 첫 5분과 화면 구성은 설명문, 가이드 글, 위키로 볼 수 있는 만큼만 적고, 추정이면 추정이라고 적는다. 볼 방법이 없으면 미확인으로 두고, 개발 단계에서 영상으로 확인한다 (아래 개발 항목).
 - 퀄리티 기준: 상위권이 공통으로 갖춘 것을 목록으로 뽑아 우리 게임의 목표선으로 삼는다.
-- 숫자는 Roblox 공개 API부터 본다. 로그인이 필요 없고 통계 사이트보다 싸고 정확하다. 차트는 `apis.roblox.com/explore-api/v1/get-sorts?sessionId=<아무 값>`, 게임 정보(이름, 동시 접속, 방문 수, 만든 날, 세부 장르, 서버 정원)는 `games.roblox.com/v1/games?universeIds=<id들>`(한 번에 50개까지), 좋아요는 `games.roblox.com/v1/games/votes?universeIds=<id들>`, 게임패스 가격은 `apis.roblox.com/game-passes/v1/universes/<id>/game-passes?passView=Full&pageSize=100`, 이름으로 찾기는 `apis.roblox.com/search-api/omni-search?searchQuery=<검색어>&sessionId=<아무 값>&pageType=all`이다. 원래 이름은 `Accept-Language: en-US`를 붙여야 나온다. 연달아 부르면 429가 오니 묶어서 부르고 잠시 뒤에 다시 부른다. 응답 전체를 읽지 말고 필요한 칸만 뽑는다. 최고 동접과 추세는 통계 사이트에서 본다.
+- 숫자는 Roblox 공개 API부터 본다. 로그인이 필요 없고 통계 사이트보다 싸고 정확하다. 차트는 `apis.roblox.com/explore-api/v1/get-sorts?sessionId=<아무 값>`, 게임 정보(이름, 동시 접속, 방문 수, 만든 날, 세부 장르, 서버 정원)는 `games.roblox.com/v1/games?universeIds=<id들>`(한 번에 50개까지), 좋아요는 `games.roblox.com/v1/games/votes?universeIds=<id들>`, 게임패스 가격은 `apis.roblox.com/game-passes/v1/universes/<id>/game-passes?passView=Full&pageSize=100`, 개발자 상품(반복 구매 상품) 가격은 `apis.roblox.com/developer-products/v2/universes/<id>/developerproducts?limit=100`, 이름으로 찾기는 `apis.roblox.com/search-api/omni-search?searchQuery=<검색어>&sessionId=<아무 값>&pageType=all`이다. 원래 이름은 `Accept-Language: en-US`를 붙여야 나온다. 연달아 부르면 429가 오니 묶어서 부르고 잠시 뒤에 다시 부른다. 응답 전체를 읽지 말고 필요한 칸만 뽑는다. 최고 동접과 추세는 통계 사이트에서 본다.
 - 차트 순위는 보는 나라와 기기에 맞춰져 있다. 차트를 근거로 쓸 때는 그 필터를 같이 적는다.
 - 숫자에는 출처 주소와 본 날짜를 붙인다. 직접 보지 못한 것은 "미확인"이라고 적고 기억으로 채우지 않는다. 게임을 직접 해 볼 수 없으니 게임 페이지, 통계 사이트, 플레이 영상, 위키, DevForum 글로 본다.
 
@@ -167,7 +167,7 @@
 5. 게임 설계: 핵심 루프, 첫 5분, 성장과 보상, 한 판 길이, 멀티플레이, 차별점
 6. 범위: 첫 버전에 넣는 것과 빼는 것, 마일스톤과 마일스톤별 완료 기준
 7. 기술 계획: 쓸 엔진 기능(`get_best_practices` 기준), 스크립트 구조, 저장, 에셋을 구하는 방법(2절 순서), 기기 대응
-8. 수익화와 정책: 무엇을 얼마에 파는지와 그 근거(선행 게임의 가격), 플레이어가 사고 싶어지는 지점이 게임 루프의 어디인지, 그 자리를 UI와 데이터에 어떻게 잡아 둘지, 유료 무작위 상품 규정, 연령 등급
+8. 수익화와 정책: 무엇을 얼마에 파는지와 그 근거(선행 게임의 가격. 게임패스와 개발자 상품을 둘 다 본다. 게임패스만 보면 반복 구매 상품이 빠져 수익화를 잘못 읽는다), 플레이어가 사고 싶어지는 지점이 게임 루프의 어디인지, 그 자리를 UI와 데이터에 어떻게 잡아 둘지, 유료 무작위 상품 규정, 연령 등급
 9. 개발 파트 나누기(경로가 겹치지 않게)
 10. 위험과 확인하지 못한 것
 11. 사용자 손이 필요한 것
