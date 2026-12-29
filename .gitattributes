@@ -1,0 +1,3 @@
+# Exported scripts keep LF so a re-export gives no false diffs
+*.luau text eol=lf
+*.js text eol=lf
