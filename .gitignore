@@ -1,0 +1,6 @@
+# Place and model files: binaries that can hold Creator Store assets made by others
+backup/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx

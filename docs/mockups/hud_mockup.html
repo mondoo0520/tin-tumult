@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>깡통난장 HUD 배치 목업</title>
+<style>
+  :root { --plate:#2a2420; --ink:#14110f; --text:#f3ead8; --dim:#b9ad98; --orange:#f08a24; --teal:#2bb3a3; --green:#6fbf3a; --red:#d8452e; --gold:#f2c14e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 48px; background: #1b1816; color: var(--text); font: 15px/1.55 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 30px 0 8px; }
+  p { margin: 6px 0; color: var(--dim); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 4px; font-weight: 700; font-size: 13px; margin-right: 6px; }
+  .before { background: #5a2a22; color: #ffd2c8; }
+  .after { background: #1f4d46; color: #c9f5ee; }
+  .wrap { overflow-x: auto; margin: 8px 0 4px; }
+  .frame { position: relative; overflow: hidden; border-radius: 8px; outline: 2px solid #3a332d; background: radial-gradient(ellipse at 50% 55%, #a3523a 0%, #7d3527 45%, #4b211b 100%); }
+  .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .el { position: absolute; background: var(--plate); border: 3px solid var(--ink); border-radius: 6px; color: var(--text); font-weight: 800; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .rbx { position: absolute; background: #0c0c0e; color: #c8c8c8; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .note { position: absolute; color: #fff; font-weight: 600; text-shadow: 0 1px 2px #000; }
+  .bar { position: absolute; border: 3px solid var(--ink); border-radius: 4px; background: #17130f; overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  .slot { position: absolute; background: #3a322c; border: 3px solid var(--ink); border-radius: 6px; }
+  .dmg { position: absolute; color: #fff; font-weight: 900; -webkit-text-stroke: 2px #2a1a14; }
+  .zone { position: absolute; border: 3px dashed rgba(255,255,255,.55); border-radius: 6px; color: rgba(255,255,255,.8); font-weight: 700; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; }
+  .me { position: absolute; border-radius: 50%; background: #7fb04a; border: 4px solid #1d2a12; }
+  .blob { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,120,.95) 0%, rgba(255,225,60,.8) 45%, rgba(255,225,60,0) 72%); }
+  .beam { position: absolute; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,220,90,.85)); box-shadow: 0 0 18px 8px rgba(255,220,90,.28); transform-origin: 0 50%; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #3a332d; }
+  th { color: var(--dim); font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .legend { font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <h1>깡통난장 HUD 배치 목업</h1>
+  <p>숫자는 1706×788 창에서 UI 배율 1.0일 때의 실제 픽셀이다. 그림은 절반 크기로 줄여 그렸다. "지금" 쪽 수치는 스크린샷에서 잰 어림값이다.</p>
+
+  <h2><span class="tag before">지금</span>전투 화면: 항상 떠 있는 UI가 화면의 약 19%</h2>
+  <div class="wrap"><div class="frame" style="width:853px;height:394px"><div class="stage" style="width:1706px;height:788px;transform:scale(.5)">
+    <div class="rbx" style="left:4px;top:4px;width:190px;height:40px;font-size:18px">Roblox 버튼</div>
+    <div class="note" style="left:4px;top:58px;font-size:15px">지원되는 언어로 자동 번역됩니다</div>
+    <div class="blob" style="left:560px;top:190px;width:640px;height:400px"></div>
+    <div class="me" style="left:823px;top:372px;width:60px;height:60px"></div>
+    <div class="el" style="left:698px;top:50px;width:287px;height:95px;font-size:54px">01:50</div>
+    <div class="el" style="left:1192px;top:52px;width:193px;height:75px;font-size:34px">☠ 419</div>
+    <div class="el" style="left:1390px;top:52px;width:193px;height:75px;font-size:34px">🔩 47</div>
+    <div class="el" style="left:1588px;top:52px;width:98px;height:75px;font-size:24px">메뉴</div>
+    <div class="note" style="left:1410px;top:128px;font-size:76px;font-weight:900;color:#e2472f;-webkit-text-stroke:3px #3a120c">x428</div>
+    <div class="el" style="left:1548px;top:228px;width:124px;height:44px;font-size:20px;background:var(--gold);color:#221a10">폐차장 개업!</div>
+    <div class="el" style="left:362px;top:572px;width:98px;height:93px;font-size:38px;background:#a5632e">8</div>
+    <div class="bar" style="left:470px;top:565px;width:850px;height:60px"><i style="width:96%;background:var(--green)"></i></div>
+    <div class="bar" style="left:470px;top:632px;width:850px;height:30px"><i style="width:18%;background:var(--teal)"></i></div>
+    <div class="slot" style="left:395px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:505px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:615px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:725px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:857px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:967px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:1077px;top:675px;width:100px;height:100px"></div>
+    <div class="slot" style="left:1187px;top:675px;width:100px;height:100px"></div>
+    <div class="dmg" style="left:1325px;top:360px;font-size:92px;color:var(--orange)">39!</div>
+    <div class="dmg" style="left:778px;top:236px;font-size:58px">15</div>
+    <div class="dmg" style="left:1002px;top:176px;font-size:52px">78</div>
+    <div class="dmg" style="left:214px;top:690px;font-size:74px">87</div>
+  </div></div></div>
+
+  <h2><span class="tag after">바꾼 뒤</span>전투 화면: 혼자 할 때 약 3%, 보스와 팀 줄까지 떠도 약 5%</h2>
+  <div class="wrap"><div class="frame" style="width:853px;height:394px"><div class="stage" style="width:1706px;height:788px;transform:scale(.5)">
+    <div class="rbx" style="left:4px;top:4px;width:190px;height:40px;font-size:18px">Roblox 버튼</div>
+    <div class="zone" style="left:341px;top:158px;width:1024px;height:472px;font-size:22px">가운데 60%: 항상 떠 있는 UI 없음</div>
+    <div class="beam" style="left:880px;top:398px;width:330px;transform:rotate(-24deg)"></div>
+    <div class="me" style="left:823px;top:372px;width:60px;height:60px"></div>
+    <div class="el" style="left:797px;top:12px;width:112px;height:34px;font-size:22px">01:50</div>
+    <div class="el" style="left:1466px;top:13px;width:88px;height:32px;font-size:18px">☠ 419</div>
+    <div class="el" style="left:1560px;top:13px;width:88px;height:32px;font-size:18px">🔩 47</div>
+    <div class="el" style="left:1654px;top:13px;width:44px;height:32px;font-size:18px">≡</div>
+    <div class="bar" style="left:643px;top:64px;width:420px;height:14px;border-width:2px"><i style="width:70%;background:#c2338f"></i></div>
+    <div class="note" style="left:1072px;top:58px;font-size:15px">보스 체력 (보스 때만)</div>
+    <div class="el" style="left:1568px;top:64px;width:130px;height:34px;font-size:20px;color:#ff7a5e">x428 연속</div>
+    <div class="el" style="left:1548px;top:104px;width:150px;height:28px;font-size:15px;background:var(--gold);color:#221a10">폐차장 개업!</div>
+    <div class="el" style="left:8px;top:300px;width:150px;height:26px;font-size:14px;justify-content:flex-start;padding-left:8px">팀원 1 ▮▮▮▮▯</div>
+    <div class="el" style="left:8px;top:330px;width:150px;height:26px;font-size:14px;justify-content:flex-start;padding-left:8px">팀원 2 ▮▮▯▯▯</div>
+    <div class="el" style="left:8px;top:360px;width:150px;height:26px;font-size:14px;justify-content:flex-start;padding-left:8px">팀원 3 ▮▮▮▮▮</div>
+    <div class="note" style="left:8px;top:274px;font-size:15px">협동일 때만</div>
+    <div class="el" style="left:619px;top:706px;width:40px;height:26px;font-size:16px;background:#a5632e">8</div>
+    <div class="bar" style="left:663px;top:707px;width:380px;height:16px;border-width:2px"><i style="width:96%;background:var(--green)"></i></div>
+    <div class="bar" style="left:663px;top:726px;width:380px;height:6px;border-width:1px"><i style="width:18%;background:var(--teal)"></i></div>
+    <div class="slot" style="left:663px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:711px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:759px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:807px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:855px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:903px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:951px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="slot" style="left:999px;top:736px;width:44px;height:44px;border-width:2px"></div>
+    <div class="dmg" style="left:1150px;top:300px;font-size:34px;color:var(--orange);-webkit-text-stroke:1px #2a1a14">39!</div>
+    <div class="dmg" style="left:930px;top:320px;font-size:22px;-webkit-text-stroke:1px #2a1a14">15</div>
+    <div class="dmg" style="left:1010px;top:270px;font-size:22px;-webkit-text-stroke:1px #2a1a14">78</div>
+  </div></div></div>
+  <p class="legend">내 광선은 심 굵기 약 1스터드에 바깥 번짐 2.5스터드 이하, 캐릭터 근처 10스터드 안에서는 더 투명하게. 데미지 숫자는 보통 22px, 큰 타격 34px까지, 많이 겹치면 합치거나 줄인다.</p>
+
+  <table>
+    <tr><th>요소</th><th>지금 (가로×세로)</th><th>바꾼 뒤</th><th>자리</th></tr>
+    <tr><td>타이머</td><td class="n">287×95</td><td class="n">112×34</td><td>맨 윗줄 가운데 (Roblox 버튼과 같은 줄)</td></tr>
+    <tr><td>처치 수, 고철</td><td class="n">193×75 둘</td><td class="n">88×32 둘</td><td>맨 윗줄 오른쪽 구석</td></tr>
+    <tr><td>메뉴 버튼</td><td class="n">98×75</td><td class="n">44×32 (폰 44×44)</td><td>맨 윗줄 오른쪽 끝</td></tr>
+    <tr><td>연속 처치</td><td class="n">약 270×80</td><td class="n">130×34</td><td>오른쪽 구석, 윗줄 바로 아래</td></tr>
+    <tr><td>체력 막대</td><td class="n">850×60</td><td class="n">380×16</td><td>아래 가운데, 무기 칸 바로 위</td></tr>
+    <tr><td>경험치 막대</td><td class="n">850×30</td><td class="n">380×6</td><td>체력 막대 아래에 붙임</td></tr>
+    <tr><td>레벨 상자</td><td class="n">98×93</td><td class="n">40×26</td><td>체력 막대 왼쪽에 붙임</td></tr>
+    <tr><td>무기, 부품 칸 8개</td><td class="n">100×100</td><td class="n">44×44</td><td>맨 아래 가운데 한 줄</td></tr>
+    <tr><td>데미지 숫자</td><td class="n">최대 약 90px</td><td class="n">22px, 최대 34px</td><td>HUD 위로는 안 그림</td></tr>
+    <tr><td><b>합계 (혼자)</b></td><td class="n"><b>약 19%</b></td><td class="n"><b>약 3%</b></td><td>규칙 상한 15%</td></tr>
+  </table>
+
+  <h2><span class="tag before">지금</span>로비 상단 띠: 약 1498×113, 화면의 약 13%</h2>
+  <div class="wrap"><div class="frame" style="width:853px;height:120px"><div class="stage" style="width:1706px;height:240px;transform:scale(.5)">
+    <div class="rbx" style="left:4px;top:4px;width:190px;height:40px;font-size:18px">Roblox 버튼</div>
+    <div class="note" style="left:4px;top:58px;font-size:15px">지원되는 언어로 자동 번역됩니다</div>
+    <div class="el" style="left:104px;top:67px;width:1498px;height:113px;font-size:26px">프로필 · Lv.1 · 경험치 · 고철 30 &nbsp;|&nbsp; 고물상 작업대 요령 매점 출근 난이도 설정</div>
+  </div></div></div>
+
+  <h2><span class="tag after">바꾼 뒤</span>로비 상단 띠: 약 700×46, 화면의 약 2.4%, 맨 윗줄 오른쪽 구석</h2>
+  <div class="wrap"><div class="frame" style="width:853px;height:120px"><div class="stage" style="width:1706px;height:240px;transform:scale(.5)">
+    <div class="rbx" style="left:4px;top:4px;width:190px;height:40px;font-size:18px">Roblox 버튼</div>
+    <div class="note" style="left:4px;top:58px;font-size:15px">지원되는 언어로 자동 번역됩니다</div>
+    <div class="el" style="left:998px;top:6px;width:700px;height:46px;font-size:15px;justify-content:flex-start;padding-left:8px;gap:8px">
+      <span style="display:inline-block;width:34px;height:34px;background:#4a4038;border-radius:4px"></span>
+      <span>못박이 두칠</span><span style="color:var(--orange)">Lv.1</span><span style="color:var(--gold)">🔩 30</span>
+      <span style="margin-left:auto;display:flex;gap:4px;padding-right:5px">
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">고물상</span>
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">작업대</span>
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">요령</span>
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">매점</span>
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">출근</span>
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">난이도</span>
+        <span style="width:50px;height:36px;background:#3a322c;border-radius:4px;font-size:11px;display:flex;align-items:flex-end;justify-content:center">설정</span>
+      </span>
+    </div>
+    <div class="el" style="left:1480px;top:66px;width:218px;height:150px;font-size:15px;align-items:flex-start;padding-top:8px">접속자 목록</div>
+  </div></div></div>
+  <p class="legend">띠는 Roblox가 비워 주는 윗줄 영역 안에 넣는다. 윗줄 높이를 숫자로 박지 않으니 기기마다 알아서 맞는다. 접속자 목록은 띠 바로 아래로 올라온다.</p>
+
+  <h2><span class="tag after">바꾼 뒤</span>폰 가로 (844×390)</h2>
+  <div class="wrap"><div class="frame" style="width:844px;height:390px"><div class="stage" style="width:844px;height:390px">
+    <div class="rbx" style="left:4px;top:4px;width:130px;height:32px;font-size:13px">Roblox 버튼</div>
+    <div class="zone" style="left:169px;top:78px;width:506px;height:234px;font-size:14px;border-width:2px">가운데 60%</div>
+    <div class="me" style="left:407px;top:180px;width:30px;height:30px;border-width:2px"></div>
+    <div class="el" style="left:374px;top:6px;width:96px;height:28px;font-size:17px;border-width:2px">01:50</div>
+    <div class="el" style="left:636px;top:6px;width:72px;height:28px;font-size:14px;border-width:2px">☠ 419</div>
+    <div class="el" style="left:712px;top:6px;width:72px;height:28px;font-size:14px;border-width:2px">🔩 47</div>
+    <div class="el" style="left:792px;top:4px;width:44px;height:44px;font-size:18px;border-width:2px">≡</div>
+    <div class="el" style="left:726px;top:52px;width:110px;height:26px;font-size:14px;border-width:2px;color:#ff7a5e">x428 연속</div>
+    <div class="el" style="left:36px;top:262px;width:100px;height:100px;border-radius:50%;background:rgba(20,17,15,.45);font-size:13px;border-width:2px">이동 스틱</div>
+    <div class="el" style="left:742px;top:296px;width:66px;height:66px;border-radius:50%;background:rgba(20,17,15,.45);font-size:13px;border-width:2px">점프</div>
+    <div class="el" style="left:672px;top:316px;width:56px;height:56px;border-radius:50%;background:rgba(20,17,15,.45);font-size:13px;border-width:2px">대시</div>
+    <div class="el" style="left:238px;top:330px;width:30px;height:20px;font-size:12px;border-width:2px;background:#a5632e">8</div>
+    <div class="bar" style="left:272px;top:331px;width:300px;height:12px;border-width:2px"><i style="width:96%;background:var(--green)"></i></div>
+    <div class="bar" style="left:272px;top:345px;width:300px;height:5px;border-width:1px"><i style="width:18%;background:var(--teal)"></i></div>
+    <div class="slot" style="left:272px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:310px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:348px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:386px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:424px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:462px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:500px;top:353px;width:34px;height:34px;border-width:2px"></div>
+    <div class="slot" style="left:538px;top:353px;width:34px;height:34px;border-width:2px"></div>
+  </div></div></div>
+  <p class="legend">누르는 버튼(메뉴, 점프, 대시)은 44px 이상. 무기 칸은 누르는 게 아니라서 34px. 폰의 로비 띠는 글자를 빼고 아이콘만 있는 44×44 버튼 7개로 바뀐다.</p>
+</main>
+</body>
+</html>
