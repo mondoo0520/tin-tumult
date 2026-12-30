@@ -632,7 +632,7 @@ Perks.bonusOf(def, rank) -> { [statKey] = number }   -- account 요령은 1 + (�
 3. **의리 수당**: `Social.runBoost(player, profile, result) -> { xp = 1.1, scrap = 1.1 }`. `result.mates`(같이 뛴 사람 user id 목록) 중 친구가 있으면. 친구 여부는 서버가 직접 확인하고 캐시한다. 클라이언트 말은 안 믿는다.
 4. **파티**: `Player.PartyId`(서버) → Player 속성 `Party`(짧은 표식, 없으면 ""). 명단에서 파티원 묶어 보이기. 파티원이 협동 발판에 서면 로비의 다른 파티원에게 Notice.
 5. **채팅**: TextChatService. 이름색·칭호·단골 표시를 채팅 이름 앞에(속성 `Cosmetics`, `Vip` 기준). 서버 알림은 리모트 `Announce(text)` → 일반 채널 시스템 메시지: 정규 작업 클리어, 계정 레벨 10단위, 비법 요령 획득. `Social.announce(text)`는 20초에 1건, 대기 5건까지.
-6. **배지**: `Defs.Badges = { { key, id = 0, name, desc } }` — `first_run`, `first_clear`, `kills_1000`(한 판), `level_10`, `level_25`, `streak_7`, `coop_clear`, `friend_run`. `Social.award(player, key)`는 id가 0이면 건너뛰고 `profile.badges[key] = true`로 기억.
+6. **배지**: `Defs.Badges = { { key, id = 0, name, desc } }` — `first_run`, `first_clear`, `kills_1000`(한 판), `level_10`, `level_25`, `streak_7`, `coop_clear`, `friend_run`. `Social.award(player, key)`는 id가 0이면 건너뛰고 `profile.badges[key] = true`로 기억. 8개 모두 만들어 id를 채웠다 (2026-12-30, 플레이스 버전 28).
 7. (여유 있으면) **친구 순위**: 문서로 확인한 친구 리더보드 API를 `Backend`를 통해서만. 안 되면 탭 자체를 숨김.
 
 서버 API: `Social.runBoost`, `Social.onRunResult(player, result, progress)`(리드가 정산 직후 호출), `Social.announce(text)`, `Social.award(player, key)`, `Social._debug() -> string`.
