@@ -268,6 +268,13 @@ function PlayerData.canSave(player): boolean
 	return s ~= nil and s.canSave and Backend.isLive()
 end
 
+-- True while this session's writes go through (the Studio mock store counts). False while loading,
+-- after a failed load and after the lock was lost: nothing given now would outlive the session.
+function PlayerData.writable(player): boolean
+	local s = byPlayer[player]
+	return s ~= nil and not s.loading and s.canSave == true
+end
+
 -- "loading" | "ok" | "error" | "locked" | "newer_schema" | "unreadable"
 function PlayerData.status(player): string
 	local s = byPlayer[player]

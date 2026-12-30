@@ -239,6 +239,9 @@ function HUD.build(root, bar, onMenu, onExtract)
 		BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 4), Size = UDim2.fromOffset(160, 120), Parent = root,
 	}, { Kit.list(false, 6, RIGHT) })
 	view.extract = Kit.button({ text = "퇴근하기", size = 18, color = C.teal, TextWrapped = true, Size = UDim2.fromOffset(160, 44), LayoutOrder = 1, Visible = false, Parent = right, onClick = onExtract })
+	-- keyboard and mouse: the cursor is locked while playing, so the way to this button is the menu key
+	local extractKey = Kit.keycap("M", view.extract, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(0, -8, 0.5, 0), Visible = Kit.input() == "keys" })
+	Kit.onInput(function(mode) if extractKey.Parent then extractKey.Visible = mode == "keys" end end)
 	local streak = new("Frame", { Name = "Streak", BackgroundTransparency = 1, Size = UDim2.fromOffset(150, 62), LayoutOrder = 50, Visible = false, Parent = right })
 	local sNum = Kit.text({ size = 24, outline = true, FontFace = Kit.FONT_SHOUT, Rotation = -4, TextXAlignment = XRIGHT, Size = UDim2.new(1, -48, 0, 30), Parent = streak })
 	Kit.text({ Text = "연속!", size = 15, heavy = true, outline = true, Rotation = -4, TextXAlignment = XRIGHT, Position = UDim2.new(1, -46, 0, 5), Size = UDim2.fromOffset(44, 22), Parent = streak })
@@ -555,7 +558,7 @@ local function setMenuOpen(on)
 		Kit.pop(menu.panel, 0.9)
 		ctx.Bus.fire("Sfx", "ui_open")
 		Kit.setMenu("hud", true)
-		Kit.focus(menu.resume)
+		Kit.focus(if menu.extract.Visible then menu.extract else menu.resume)
 	else
 		Kit.setMenu("hud", false)
 	end

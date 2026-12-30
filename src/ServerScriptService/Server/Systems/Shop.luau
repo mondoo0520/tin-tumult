@@ -232,6 +232,10 @@ local function onPassPromptClosed(player, assetId, purchased)
 	if not purchased then return end
 	for _, item in defs.list do
 		if item.kind == "pass" and item.assetId == assetId then
+			local st = stateOf(player)
+			st.checking = st.checking or {}
+			if st.checking[item.id] then return end -- one check loop per pass; the event can fire many times
+			st.checking[item.id] = true
 			task.spawn(function()
 				-- never trust the event alone; ownership can lag a moment behind the prompt
 				for i = 1, PASS_TRIES do
@@ -240,6 +244,7 @@ local function onPassPromptClosed(player, assetId, purchased)
 					if stateOf(player).passes[item.id] and (not item.grants or stateOf(player).bought[item.id]) then break end
 					task.wait(i)
 				end
+				st.checking[item.id] = nil
 				if Shop.hasPass(player, item.id) then
 					notice(player, ("%s 챙겨 뒀다. 바로 적용된다!"):format(item.name), "info")
 				end
@@ -292,6 +297,8 @@ local function processReceipt(receipt)
 	local player = Shop._findPlayer(receipt.PlayerId)
 	local profile = player and ctx.PlayerData.waitFor(player, RECEIPT_WAIT)
 	if not profile or not player.Parent then return NOT_YET end
+	-- a session that cannot save keeps nothing: leave the receipt for the next session that can
+	if not ctx.PlayerData.writable(player) then return NOT_YET end
 
 	local id = tostring(receipt.PurchaseId)
 	if not profile.receipts[id] then
@@ -322,6 +329,11 @@ end
 local function buyRobux(player, item)
 	if (item.assetId or 0) == 0 then
 		notice(player, "아직 판매 준비 중인 상품이에요", "warn")
+		return
+	end
+	-- do not open the till when this session cannot keep what it buys
+	if not ctx.PlayerData.writable(player) then
+		notice(player, "이번 접속은 기록이 저장되지 않아서 로벅스 구매를 막아 뒀어요. 다시 접속한 뒤에 사 주세요", "warn")
 		return
 	end
 	local ok, err

@@ -110,7 +110,7 @@ local function pickMember(run)
 			for _, o in run.memberList do
 				if targetable(o) then
 					local dx, dz = o.x - m.x, o.z - m.z
-					if dx * dx + dz * dz < 900 then near += 1 end
+					if dx * dx + dz * dz < 1764 then near += 1 end -- within 42 studs
 				end
 			end
 			local w = 1 / math.max(1, near)

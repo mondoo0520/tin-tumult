@@ -17,11 +17,12 @@ local SCAN = math.ceil(Config.ENEMY_SLOTS / 20)
 local BODY = 1 -- player radius for area hits
 
 -- Fairness rule: running at 26 studs/s after 0.5 s of reaction gets out of every one of these.
-local DASH = { near = 17, far = 43, windup = 0.6, time = 0.8, mul = 2.3 }
-local SPIT = { tooNear = 28, tooFar = 48, range = 57, windup = 0.5, speed = 31, r = 5.6, maxShots = 24, spacing = 0.12, dmg = 15 }
-local BOIL = { trigger = 9, swell = 1.1, r = 12.5, enemyDmg = 25, perTick = 6, dmg = 18 }
+-- distances: 1.4 x the speed pass (Config.ENEMY_SCALE); the spit flies 1.3 x faster, like everything that moves
+local DASH = { near = 24, far = 60, windup = 0.6, time = 0.8, mul = 2.3 }
+local SPIT = { tooNear = 39, tooFar = 67, range = 80, windup = 0.5, speed = 40, r = 7.8, maxShots = 24, spacing = 0.12, dmg = 15 }
+local BOIL = { trigger = 12.5, swell = 1.1, r = 17.5, enemyDmg = 25, perTick = 6, dmg = 18 }
 local LID = { frontDot = 0.3, taken = 0.3 }
-local CAPT = { auraR = 27, auraMul = 1.3, trigger = 19, r = 21, windup = 1.25, dmg = 18 }
+local CAPT = { auraR = 38, auraMul = 1.3, trigger = 26.5, r = 29.5, windup = 1.25, dmg = 18 }
 
 local H = {} -- helpers shared with Bosses
 

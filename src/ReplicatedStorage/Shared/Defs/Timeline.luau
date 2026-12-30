@@ -54,7 +54,7 @@ function Timeline.strikeMul(t: number): number
 	return 1 + 0.05 * math.clamp(t, 0, Config.RUN.LENGTH) / 60
 end
 
--- Walkers stay slower than a running player (26 studs/s) all run long; only wheels get past that, late in the run.
+-- Walkers stay slower than a running player (34 studs/s) all run long; only wheels get past that, late in the run.
 -- Config.ENEMY_PACE is multiplied in by the Director.
 function Timeline.speedMul(t: number): number
 	local m = math.clamp(t, 0, Config.RUN.LENGTH) / 60
@@ -77,7 +77,7 @@ Timeline.BANDS = {
 }
 
 -- Types that arrive as one clump. The clump is paid for out of the same spawn budget.
-Timeline.CLUMP = { screw_swarm = { min = 15, max = 20, radius = 9 } }
+Timeline.CLUMP = { screw_swarm = { min = 15, max = 20, radius = 13 } }
 
 Timeline.ELITE_ID = "flash_captain"
 Timeline.ELITES = { 150, 225, 300, 420, 540, 630 }
@@ -111,9 +111,10 @@ Timeline.OVERTIME = {
 Timeline.COMPACT = { max = 5, debtMax = 80 }
 Timeline.CAP_RESERVE = 10          -- cap room regular spawning leaves for bosses, elites and escorts
 
--- Distances are sized for Config.MOVE.RUN_SPEED = 26 and slides up to 72 (1.25 to 1.3 x the first version).
-Timeline.RING = { near = 57, far = 92, frontNear = 78, frontChance = 0.2, maxHeightDiff = 25,
-	safe = 50, circleNear = 64, circleFar = 80, fallback = 66, fastFrom = 31 }
-Timeline.RELOCATE_DIST = 125        -- regular enemies further than this from everyone are moved back into play
+-- Distances are sized for Config.MOVE.RUN_SPEED = 34, slides up to 94 and Config.ENEMY_SCALE = 1.4
+-- (1.4 x the speed pass; the height limit is twice as big because the terrain is).
+Timeline.RING = { near = 80, far = 129, frontNear = 109, frontChance = 0.2, maxHeightDiff = 50,
+	safe = 70, circleNear = 90, circleFar = 112, fallback = 92, fastFrom = 40 }
+Timeline.RELOCATE_DIST = 175        -- regular enemies further than this from everyone are moved back into play
 
 return Timeline

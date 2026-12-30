@@ -238,12 +238,12 @@ end
 -- better. Speeds come from Config.MOVE. It does not dodge shots or ground warnings, and does not jump
 -- over anything. The run gets flagged.
 local BOTS = {
-	avg =  { react = 0.35, sight = 22, dirs = 8,  look = 16, sloppy = 3,   flow = 0.15, dash = 0.35 },
-	good = { react = 0.12, sight = 40, dirs = 16, look = 26, sloppy = 0.5, flow = 0.40, dash = 0.90 },
+	avg =  { react = 0.35, sight = 29, dirs = 8,  look = 21, sloppy = 3,   flow = 0.15, dash = 0.35 },
+	good = { react = 0.12, sight = 52, dirs = 16, look = 34, sloppy = 0.5, flow = 0.40, dash = 0.90 },
 }
 -- laps on the circuit road without looking at anything: shows whether plain running is already safe
 local LAPS = { run = 1, hop = 1.7 } -- share of the run speed
-local FLOW_AFTER, FLOW_ACCEL = 0.8, 25 -- a straight stretch this long becomes a slide, gaining this per second
+local FLOW_AFTER, FLOW_ACCEL = 0.8, 32 -- a straight stretch this long becomes a slide, gaining this per second
 
 -- what the bot went through, read by bench: damage taken, lowest health share, first time under half
 local function watch(run, m)
@@ -260,7 +260,7 @@ local function watch(run, m)
 end
 
 local function newLapBot(run, m, skill)
-	local half, R = ctx.Config.ARENA_SIZE / 2, 232
+	local half, R = ctx.Config.ARENA_SIZE / 2, ctx.Config.ARENA_SIZE * 0.302 -- the circuit road
 	local note, a = watch(run, m), 0
 	return function(dt)
 		note()

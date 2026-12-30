@@ -12,7 +12,7 @@
 --   3 pickupAdd    id u32 | u32 { x:12, z:12, kind:3, tier:5 }                    9 B
 --   4 pickupTake   id u32 | playerIdx u8                                          6 B
 --
--- Positions are arena-local, 4096 steps over [0, Config.ARENA_SIZE) (3/16 stud at 768). Height is never sent
+-- Positions are arena-local, 4096 steps over [0, Config.ARENA_SIZE) (3/8 stud at 1536). Height is never sent
 -- (use the heightfield).
 -- yaw: forward = (sin(yaw), cos(yaw)) in (x, z), decoded into [0, 2pi) in steps of 2pi/32.
 local floor, clamp = math.floor, math.clamp

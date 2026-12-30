@@ -64,11 +64,11 @@ Run 모듈(서버 `Server.Run.*`)은 추가로 아래 훅을 가질 수 있고, 
 
 ## 3. 좌표와 아레나
 
-- 아레나 로컬 좌표: `x, z ∈ [0, Config.ARENA_SIZE) (768)`, `y`는 아레나 기준 높이. 월드 = `run.origin + Vector3.new(x, y, z)`.
+- 아레나 로컬 좌표: `x, z ∈ [0, Config.ARENA_SIZE) (1536, 21장 전에는 768)`, `y`는 아레나 기준 높이. 월드 = `run.origin + Vector3.new(x, y, z)`.
 - 서버 시뮬레이션은 전부 로컬 2D `(x, z)`로 한다. 높이는 heightfield로 구한다.
 - `Config.slotOrigin(i)`: i번 아레나의 `(0, 0)` 모서리 월드 좌표 (i = 1..6, 반경 4096 링). `Config.slotCenter(i)`.
 - **yaw 약속**: 전방 벡터 = `(sin(yaw), cos(yaw))` (x, z 순서). `yaw = math.atan2(dirX, dirZ)`.
-- heightfield: 4-stud 간격 193×193 샘플. `run.hf:sample(x, z) -> y(로컬)`. 6개 아레나의 지형은 원점 기준으로 완전히 같다 (WORLD가 같은 함수로 만든다). 아레나는 **단층**이다. 밑으로 지나갈 수 있는 다리나 지붕을 만들지 않는다.
+- heightfield: 8-stud 간격 193×193 샘플 (21장 전에는 4-stud). `run.hf:sample(x, z) -> y(로컬)`. 6개 아레나의 지형은 원점 기준으로 완전히 같다 (WORLD가 같은 함수로 만든다). 아레나는 **단층**이다. 밑으로 지나갈 수 있는 다리나 지붕을 만들지 않는다.
 - 적과 스폰은 `[Config.ARENA_MARGIN, ARENA_SIZE - Config.ARENA_MARGIN]` 안에 둔다.
 
 ## 4. Run과 Member
@@ -693,7 +693,7 @@ Perks.bonusOf(def, rank) -> { [statKey] = number }   -- account 요령은 1 + (�
 
 ## 18. Speed pass
 
-- **아레나**: `ARENA_SIZE` 768, `HF_N` 193. 지형 함수는 `ServerStorage.TT_ArenaGen`(편집용, 게임은 쓰지 않음)에 있다. `G.write(centre)`가 한 아레나의 지형을 쓰고, `G.bounds`가 벽과 `Origin`을 맞추고, `G.copy`가 Slot_1의 소품과 마커를 다른 슬롯으로 복사한다. 6곳은 항상 같아야 한다.
+- **아레나**: `ARENA_SIZE` 768, `HF_N` 193 (크기와 아래 반경들은 21장에서 2배가 됐다). 지형 함수는 `ServerStorage.TT_ArenaGen`(편집용, 게임은 쓰지 않음)에 있다. `G.write(centre)`가 한 아레나의 지형을 쓰고, `G.bounds`가 벽과 `Origin`을 맞추고, `G.copy`가 Slot_1의 소품과 마커를 다른 슬롯으로 복사한다. 6곳은 항상 같아야 한다.
   - 벽 안쪽에 `Rock`을 쓰지 않는다. 엔진이 Rock 표면을 월드 좌표에 따라 흔들어서 슬롯마다 높이가 달라진다.
   - 구조: 가운데 광장, 반경 232의 순환 도로(바깥쪽 경사), 남북 하프파이프(순환 도로를 끊어 점프 구간을 만든다), 동서 물결길, 반경 140의 도약대 4개, 네 모서리 고원, 가장자리 쿼터파이프. 구역 색: 북동 주황, 남동 분홍, 남서 노랑, 북서 청록.
 - **이동**: 상수는 `Config.MOVE`와 `Shared.MoveMath`. 달리다 슬라이드하면 `SLIDE_KICK`배로 튀어 나가고(`SLIDE_KICK_COOLDOWN`), 슬라이드 점프는 `SLIDE_JUMP_GAIN`만큼 속도를 더한다(`BHOP_CAP`까지). 오르막에서 뛰면 오르던 속도가 점프에 더해진다.
@@ -703,7 +703,7 @@ Perks.bonusOf(def, rank) -> { [statKey] = number }   -- account 요령은 1 + (�
 - **`Controllers.SpeedFx`**: 화면 가장자리 줄무늬(카메라 앞의 Beam), 바람, 발밑 먼지와 불꽃. 시야각과 기울기는 `CameraCtl`.
 - **설정 `speedFx`** ("속도 연출", 기본 켜짐): 위 연출을 모두 끈다. `flash = "less"`는 약하게 남긴다. 기기의 동작 줄이기 설정도 따른다.
 - **`Config.ENEMY_PACE`**: 일반 적과 보스의 이동 속도에 곱한다. 이동 속도를 바꾸면 이 값으로 난이도를 맞춘다.
-- **Codec**: 위치는 `ARENA_SIZE`를 4096칸으로 나눈 값(0.1875 stud).
+- **Codec**: 위치는 `ARENA_SIZE`를 4096칸으로 나눈 값(0.1875 stud, 21장 이후 0.375).
 - **런 시작과 스트리밍**: `Characters.isMoving(player)`가 참이면(이동 중, 지면을 받는 중) `RunHost`가 시작을 최대 6초 더 미룬다.
 - **시험 도구**: `bench("1,2,3", "avg|good|run|hop,횟수,배속[,멈출 초]")`, `benchDump`, `kite "off"`. 봇은 서버 틱 안에서 움직여 배속과 무관하게 같은 실력이다. `run`과 `hop`은 아무것도 안 보고 순환 도로만 돈다(그냥 달리면 안전한지 보는 용). 결과 줄의 `low`는 가장 낮았던 체력, `half@`는 체력이 처음 절반 아래로 간 시각, `dmg/min`은 분당 받은 피해다.
 
@@ -807,3 +807,45 @@ Perks.bonusOf(def, rank) -> { [statKey] = number }   -- account 요령은 1 + (�
 **시험할 때**
 - 서버가 뜨고 몇 초 뒤에야 지형 높이를 다 읽는다(`EnemySim.start`). 그 전에 `start`를 부르면 높이가 전부 0인 런이 되어 적과 바닥 이펙트가 땅속에 그려진다.
 - `screen_capture`에는 `AlwaysOnTop` BillboardGui가 찍히지 않는다. 충전탑 계기가 그렇다.
+
+## 21. 크기 패스 (Scale pass)
+
+사용자 요청(2026-12-30): 맵이 작다. 맵을 키우고 속도를 올리고 몹을 키워, 거인이 있는 세계에 들어간 것 같은 크기감과 속도감을 낸다.
+
+**방법**: 스터드 값을 전부 같은 비율로 늘리지 않았다 (그러면 화면에 보이는 것이 그대로다). 세계는 2배, 이동은 1.3배, 적 몸집은 1.4배로 따로 늘렸다. 캐릭터 크기, 무기 사거리와 판정, 플레이어 피격 반경은 그대로다. 그래서 캐릭터가 상대적으로 작아지고, 같은 시간에 지나가는 지형이 줄어드는 대신 달릴 거리가 4배 넓이로 늘었다.
+
+| 값 | 전 | 후 |
+|---|---|---|
+| `ARENA_SIZE` / `ARENA_MARGIN` / `HF_CELL` (`HF_N`은 193 그대로) | 768 / 6 / 4 | 1536 / 12 / 8 |
+| 지형 높이, 소품, 벽, 마커 (슬롯 6개) | 1배 | 2배 (경사는 그대로) |
+| `RUN_SPEED` / `BHOP_CAP` / `SLIDE_CAP` / `ABS_CAP` | 26 / 56 / 72 / 98 | 34 / 72 / 94 / 128 |
+| `DASH_SPEED` / `JUMP_HEIGHT` | 80 / 10 | 104 / 12 |
+| `Config.ENEMY_SCALE` (적과 대장의 반경, 겉모습) / `Config.SHOT_SCALE` (적 탄) | 1 / 1 | 1.4 / 1.2 |
+| `ENEMY_PACE` | 1.25 | 1.6 |
+| `BASE_PICKUP_RANGE` / `REVIVE_RADIUS` | 16 / 8 | 20 / 10 |
+| `Timeline.RING` near / far / frontNear / safe / fastFrom / maxHeightDiff | 57 / 92 / 78 / 50 / 31 / 25 | 80 / 129 / 109 / 70 / 40 / 50 |
+| `Timeline.RING` circleNear / circleFar / fallback, `RELOCATE_DIST`, 떼 반경 | 64 / 80 / 66, 125, 9 | 90 / 112 / 92, 175, 13 |
+| `EnemyAI` 거리 (돌진, 침, 끓는 폭발, 반장 오라, 대장 `REACH`와 갑옷 반경) | 1배 | 1.4배 (침 속도는 31 → 40) |
+| `EnemySim` 격자 `CELL` / `GRID_RADIUS` | 8 / 4 | 12 / 6 |
+| `CameraCtl` `DIST_RUN` | 19 | 22 |
+| `EnemyRender` 세부 거리 NEAR / MID / FAR | 45·75·120 / 90·140·200 / 170 | 58·98·156 / 117·182·260 / 220 |
+| `PickupRender` 보이는 거리 | 130 / 190 / 260 | 170 / 250 / 340 |
+| 상호작용 구조물 템플릿, `PROMPT_RANGE` / `STAKE_RADIUS` | 1배, 14 / 10 | 1.5배, 18 / 14 |
+| 발사판 `Speed` / `Up`, 가속 띠 `Speed` | 88 / 80, 78 / 125, 62·66 | 124 / 113, 110 / 176, 81·86 |
+| `StreamingMinRadius` / `StreamingTargetRadius` | 192 / 832 | 320 / 1536 |
+| `Atmosphere.Density` | 0.3 | 0.2 |
+
+- **적 크기**: `Defs.Enemies`의 표는 처음 값 그대로 두고, 모듈이 불릴 때 `radius`와 `size`에 `ENEMY_SCALE`(적, 대장)이나 `SHOT_SCALE`(털털이를 뺀 퍼펫)을 한 번 곱한다. 크기를 바꾸려면 설정 숫자만 고친다.
+- **지형**: `ServerStorage.TT_ArenaGen`의 `G.K = 2`. `G.height` / `G.material` / `G.onRoad`는 처음 크기(768)의 모양이고, 실제 땅 높이는 `G.heightK(u, v) = K × G.height(u / K, v / K)`다. `G.write`와 `G.bounds`는 큰 크기로 쓴다 (지형 반폭 864, y −8부터 128까지, 벽 높이 600). 18장의 반경(순환 도로 232, 도약대 140 등)은 전부 2배로 읽는다.
+- **슬롯**: `Slot_i`마다 피벗을 아레나 가운데 y 0에 두고 `ScaleTo(2)`를 했다. 속성 `ScaleK = 2`가 표시다 (두 번 늘리지 않게 한다). `Origin`은 가운데 − (768, 0, 768).
+- **다시 만들 때**: Slot_1을 고친 뒤 `G.copy`로 복사하고, 6곳에 `G.write`와 `G.bounds`를 다시 돌린다. 지형을 쓰기 전에 옛 지형이 있던 범위를 Air로 비운다.
+- **봇**: `DebugHooks`의 순환 도로 봇 반경은 `ARENA_SIZE × 0.302`, 봇의 시야와 내다보는 거리는 1.3배.
+- **늘리지 않은 것**: 무기 사거리와 판정, 플레이어 몸 반경, 로비. 난이도는 `ENEMY_PACE`와 `Timeline.RING`으로 맞춘다. 측정값은 `docs/TESTPLAN.md`의 S 항목.
+
+**같은 날 들어간 수정 (버전 30)**
+
+- `PlayerData.writable(player)`: 이번 접속의 기록이 저장되는지 (불러오는 중, 불러오기 실패, 잠금을 잃은 뒤에는 false. Studio 모의 저장소는 true). `Shop.buyRobux`와 `processReceipt`가 이것으로 로벅스 구매를 막는다.
+- `Lobby.scan`: 프로필이 아직 없는 플레이어는 발판 인원에 넣지 않는다.
+- `MoveAudit`: 한도를 넘은 거리의 합(`EXCESS_BUDGET = 900`)으로도 `speed` 표시를 한다. 발밑 7 studs 안에 땅이 없는 채로 10초가 넘으면 `air` 표시를 하고 땅에 내려놓는다. `RunHost.keepInside`는 벽 밖으로 나간 횟수(5초 간격으로 셈)가 3이 되면 `bounds` 표시를 한다.
+- `Client.Controllers.SelfMark`: 런 중(`RunId ~= 0`) 내 캐릭터에 청록 `Highlight`(`TT_SelfMark`, `AlwaysOnTop`) 하나. 적 떼와 이펙트 너머로 캐릭터 위치가 보인다.
+- `HUD`: 작은 "퇴근하기" 버튼 왼쪽에 키보드 입력일 때 "M" 키 표시. M 메뉴를 열면 퇴근하기에 초점.

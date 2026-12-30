@@ -12,9 +12,9 @@ local CLUNKER = Enemies.byId.clunker.typeId
 
 local RETARGET = 5
 local ENRAGE = 0.4      -- hp share below which patterns get longer and come faster
-local REACH = 90        -- start patterns only when the target is this close
+local REACH = 126       -- start patterns only when the target is this close
 local WEAK_MUL = 1.5
-local ARMOR = { taken = 0.2, base = 0.02, perCan = 0.005, maxCans = 12, r = 40, dur = 20, every = 30, breakStun = 4 }
+local ARMOR = { taken = 0.2, base = 0.02, perCan = 0.005, maxCans = 12, r = 56, dur = 20, every = 30, breakStun = 4 }
 
 function Bosses.init(c, helpers)
 	ctx, H = c, helpers

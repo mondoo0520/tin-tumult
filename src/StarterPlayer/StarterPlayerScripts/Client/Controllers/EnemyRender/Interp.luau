@@ -4,7 +4,7 @@
 local TICK = 1 / 20
 local DELAY = 3.5      -- ticks behind the newest snapshot clock
 local MAX_EXTRA = 4    -- ticks of extrapolation when packets go missing
-local JUMP2 = 40 * 40  -- further apart than this is a teleport: do not slide across the map
+local JUMP2 = 56 * 56  -- further apart than this is a teleport: do not slide across the map
 
 local Interp = {}
 Interp.__index = Interp

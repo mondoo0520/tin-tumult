@@ -141,7 +141,9 @@ local function scan()
 	for i in pads do insideOf[i] = {} end
 	for _, player in Players:GetPlayers() do
 		local root = rootOf(player)
-		local pos = root and not inRun(player) and root.Position or nil
+		-- a profile that is still loading would start the run on default values
+		local loaded = not ctx.PlayerData or ctx.PlayerData.get(player) ~= nil
+		local pos = root and loaded and not inRun(player) and root.Position or nil
 		local at
 		if pos then
 			for i, pad in pads do

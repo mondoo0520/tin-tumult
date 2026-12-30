@@ -1,6 +1,10 @@
 -- Arena shape as a function (edit-time tool, not used by the game). u, v = studs from the arena centre.
+-- G.height / G.material / G.onRoad describe the first version (768 studs). The arena in the place is that
+-- shape blown up G.K times in every direction (scale pass, contract section 21): G.write, G.bounds and the
+-- props all work in the big size, G.heightK(u, v) is the real ground height.
 local G = {}
 local M = Enum.Material
+G.K = 2
 G.SIZE, G.HALF, G.BASE = 768, 384, 12
 G.RING, G.RING_W = 232, 22      -- circuit road: radius, half width
 G.PLATEAU, G.PLATEAU_TOP = 252, 36
@@ -113,11 +117,16 @@ function G.material(u, v, slope)
 	return if n > 0.22 then M.Mud elseif n < -0.25 then M.Sandstone else M.Ground
 end
 
+function G.heightK(u, v)
+	return G.K * G.height(u / G.K, v / G.K)
+end
+
 -- writes one arena (centre = world position of the middle at y 0), yields between chunks
 function G.write(centre)
 	local T, R = workspace.Terrain, 4
-	local E = 432          -- half extent incl. the outer hills
-	local Y0, NY = -24, 26 -- voxel rows
+	local K = G.K
+	local E = 432 * K      -- half extent incl. the outer hills
+	local Y0, NY = -8, 34  -- voxel rows: solid from -8 up, the lowest ground is about 8, the highest about 120
 	local C = 48           -- voxels per chunk side
 	local n = E * 2 / R
 	local air = M.Air
@@ -130,9 +139,9 @@ function G.write(centre)
 				for y = 1, NY do mats[x][y], occ[x][y] = table.create(nz, air), table.create(nz, 0) end
 				for z = 1, nz do
 					local u, v = (cx + x - 0.5) * R - E, (cz + z - 0.5) * R - E
-					local h = G.height(u, v)
-					local gx, gz = (G.height(u + 2, v) - h) / 2, (G.height(u, v + 2) - h) / 2
-					local m = G.material(u, v, hyp(gx, gz))
+					local h = G.heightK(u, v)
+					local gx, gz = (G.heightK(u + 2, v) - h) / 2, (G.heightK(u, v + 2) - h) / 2
+					local m = G.material(u / K, v / K, hyp(gx, gz))
 					for y = 1, NY do
 						local o = (h - (Y0 + (y - 1) * R)) / R
 						if o <= 0 then break end
@@ -151,12 +160,12 @@ end
 
 -- invisible walls exactly on the border
 function G.bounds(arena, centre)
-	local H = G.HALF
+	local H, S = G.HALF * G.K, G.SIZE * G.K
 	local at = { Wall1 = { -H, 0 }, Wall2 = { H, 0 }, Wall3 = { 0, -H }, Wall4 = { 0, H } }
 	for name, uv in at do
 		local w = arena.Bounds[name]
-		w.Size = if uv[1] ~= 0 then Vector3.new(4, 300, G.SIZE + 16) else Vector3.new(G.SIZE + 16, 300, 4)
-		w.CFrame = CFrame.new(centre + Vector3.new(uv[1], 130, uv[2]))
+		w.Size = if uv[1] ~= 0 then Vector3.new(4, 600, S + 16) else Vector3.new(S + 16, 600, 4)
+		w.CFrame = CFrame.new(centre + Vector3.new(uv[1], 260, uv[2]))
 	end
 	arena:SetAttribute("Origin", centre - Vector3.new(H, 0, H))
 end

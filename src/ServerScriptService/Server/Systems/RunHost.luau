@@ -372,6 +372,13 @@ local function keepInside(run)
 			if m.y < -120 or m.x < -24 or m.z < -24 or m.x > size + 24 or m.z > size + 24 then
 				spawns = spawns or spawnCFrames(run)
 				task.spawn(RunHost.teleport, m.player, spawns[((m.idx - 1) % #spawns) + 1])
+				-- past the walls again and again is not an accident (each return also blinds MoveAudit for a moment)
+				local now = os.clock()
+				if m.y >= -120 and now - (m.outAt or 0) > 5 then
+					m.outAt = now
+					m.outs = (m.outs or 0) + 1
+					if m.outs >= 3 then RunHost.flag(m.player, "bounds") end
+				end
 			end
 		end
 	end

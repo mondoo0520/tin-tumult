@@ -10,9 +10,9 @@ local FLY = 0.3
 local FAR_FLY = 0.55            -- shards pulled in from afar (magnet) take longer and stagger by distance
 local TAIL_CAP = { 0, 14, 28 }  -- streaks drawn behind flying shards, by quality tier
 local MAGNET_N, MAGNET_WINDOW = 14, 0.12 -- this many shards at once for me = magnet sound
-local ANIM_DIST2 = 60 * 60
+local ANIM_DIST2 = 78 * 78
 local ANIM_CAP = { 25, 50, 80 }
-local SHOW2 = { 130 * 130, 190 * 190, 260 * 260 }
+local SHOW2 = { 170 * 170, 250 * 250, 340 * 340 }
 local PREWARM = { 130, 30, 6, 3, 4 }
 
 local UP = Angles(0, 0, math.rad(90))

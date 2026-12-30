@@ -28,8 +28,16 @@ local list = {
 	{ typeId = 24, id = "hubcap",      name = "바퀴덮개", puppet = true, radius = 1.2, size = V(3, 0.5, 3),     color = C(220, 220, 230), shape = "disc",  hover = 3 },
 }
 
+-- The numbers above are the first version's. Config.ENEMY_SCALE makes every hostile body bigger (radius
+-- and visuals together); enemy shots grow by Config.SHOT_SCALE; the player's buddy keeps its size.
+local Config = require(script.Parent.Parent:WaitForChild("Config"))
 local byId, byType = {}, {}
 for _, d in list do
+	local k = if not d.puppet then Config.ENEMY_SCALE or 1 elseif d.id ~= "rattlebuddy" then Config.SHOT_SCALE or 1 else 1
+	if k ~= 1 then
+		d.radius *= k
+		d.size *= k
+	end
 	byId[d.id] = d
 	byType[d.typeId] = d
 end

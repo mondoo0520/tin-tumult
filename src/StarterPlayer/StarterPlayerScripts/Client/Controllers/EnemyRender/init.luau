@@ -9,9 +9,9 @@ local EnemyRender = {}
 local ctx, Defs, STATE
 local PARK = CFrame.new(0, 5000, 0)
 local PREWARM = { [1] = 80, [2] = 36, [3] = 24, [4] = 18, [5] = 40, [6] = 18, [7] = 20, [8] = 2, [20] = 6, [21] = 12, [22] = 6, [23] = 16, [24] = 6 }
-local NEAR = { 45, 75, 120 }   -- full detail inside this distance, by quality tier
-local MID = { 90, 140, 200 }
-local FAR = 170                -- beyond this, refresh every third frame
+local NEAR = { 58, 98, 156 }   -- full detail inside this distance, by quality tier
+local MID = { 117, 182, 260 }
+local FAR = 220                -- beyond this, refresh every third frame
 local DYING_CAP = { 8, 16, 30 }
 local FLASH_CAP = 24
 local RECOIL, RECOIL_BACK = 0.16, 0.8   -- seconds, studs: a hit body tips over and jumps back

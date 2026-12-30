@@ -12,8 +12,8 @@ local PartDefs = require(Shared.Defs.Parts)
 local Interactables = {}
 
 local STEP = 0.2
-local PROMPT_RANGE = 14
-local STAKE_RADIUS, STAKE_TIME, STAKE_EXTRA, STAKE_DECAY = 10, 4, 0.5, 0.15
+local PROMPT_RANGE = 18
+local STAKE_RADIUS, STAKE_TIME, STAKE_EXTRA, STAKE_DECAY = 14, 4, 0.5, 0.15
 local CRATE_BASE, CRATE_GROWTH, FREE_CRATES = 20, 1.18, 2
 local SCALE_PCT, SCALE_BOLTS, SCALE_BOLT_MUL = 0.06, 40, 0.10
 local BELL_REUSE = 60
